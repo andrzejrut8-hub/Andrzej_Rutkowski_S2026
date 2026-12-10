@@ -7,9 +7,9 @@
             "actions": [
                 {
                     "name": "Move",
-                    "type": "Value",
+                    "type": "Button",
                     "id": "351f2ccd-1f9f-44bf-9bec-d62ac5c5f408",
-                    "expectedControlType": "Axis",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -36,7 +36,7 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold",
                     "initialStateCheck": false
@@ -87,9 +87,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "rgdhj",
+                    "name": "Restart",
                     "type": "Button",
-                    "id": "9ae683b1-c597-4a3c-9120-7df9a96bd51a",
+                    "id": "4112d73d-c43f-4afd-95af-3f3b0def8372",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Click",
+                    "type": "Button",
+                    "id": "279b7c17-eb78-4bfd-b7f8-6f5b3718f5fb",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -429,12 +438,23 @@
                 },
                 {
                     "name": "",
-                    "id": "c5d06408-f451-4292-88c6-8e3dd85caa1d",
-                    "path": "",
+                    "id": "1ca702d3-f9f6-4b0e-8777-4cfb7a822a19",
+                    "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "rgdhj",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Restart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c63f2829-25d5-4245-95da-31eef7deb527",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Click",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

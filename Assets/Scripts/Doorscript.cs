@@ -1,3 +1,4 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,6 +18,7 @@ public class Doorscript : MonoBehaviour
                 gameObject.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = Opensprite;
                 Destroy(GameObject.FindWithTag("Key"));
                 Destroy(GameObject.FindWithTag("Player"));
+                GameObject.FindWithTag("MainCamera").transform.GetChild(0).GetComponent<CinemachineVirtualCamera>().Follow = transform;
             }
         }
     }

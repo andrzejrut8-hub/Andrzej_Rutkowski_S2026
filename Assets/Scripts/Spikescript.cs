@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class Spikescript : MonoBehaviour
 {
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Destroy(collision.gameObject);
+        if(collision.GetComponent<PlayerHealthScript>() != null)
+        {
+            collision.GetComponent<PlayerHealthScript>().TakeDamage(collision.GetComponent<PlayerHealthScript>().maxHp);
+        }
     }
 }

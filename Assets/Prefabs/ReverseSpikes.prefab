@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timetoturn: 1.5
-  turnduration: 4
+  turnduration: 2.5
   timergoing: 0
 --- !u!61 &7579913320730512655
 BoxCollider2D:
@@ -234,12 +234,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 1823058351512627529}
     m_Modifications:
     - target: {fileID: 3038378830265765165, guid: faee4e9cb6e99944189386a54259724e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 3038378830265765165, guid: faee4e9cb6e99944189386a54259724e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.036
       objectReference: {fileID: 0}
     - target: {fileID: 3038378830265765165, guid: faee4e9cb6e99944189386a54259724e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.441
+      value: -0.313
       objectReference: {fileID: 0}
     - target: {fileID: 3038378830265765165, guid: faee4e9cb6e99944189386a54259724e, type: 3}
       propertyPath: m_LocalPosition.z

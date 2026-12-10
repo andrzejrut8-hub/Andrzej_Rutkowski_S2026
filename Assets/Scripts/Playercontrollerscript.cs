@@ -1,13 +1,17 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class Playercontrollerscript : MonoBehaviour
 {
     // ZATRZYMYWANIE PRZY UDERZENIU ŒCIANY
     public InputActionReference moveinputaccess;
     public InputActionReference jumpinput;
+    public InputActionReference restartInput;
     public float moveinput;
     public Rigidbody2D rb;
     public float movespeed;
@@ -24,8 +28,10 @@ public class Playercontrollerscript : MonoBehaviour
     public float outsideforcehoriz;
     public float friction;
     public bool haskey = false;
+    public GameObject fadePrefab;
     public LayerMask groundlayer;
     private float previousInput;
+    private GameObject fade;
     void Start()
     {
 
@@ -46,6 +52,9 @@ public class Playercontrollerscript : MonoBehaviour
         {
             grounded = true;
             jumpcount = jumpcountbase;
+            if (hit.collider.gameObject.GetComponent<Disappearing_Platform>() != null && hit.collider.gameObject.GetComponent<Disappearing_Platform>().disappearing == false) {
+                hit.collider.gameObject.GetComponent<Disappearing_Platform>().Disappear();
+            }
             if (hit.collider.gameObject.GetComponent<BoxCollider2D>() != null && hit.collider.gameObject.GetComponent<BoxCollider2D>().sharedMaterial != null)
             {
                 friction = hit.collider.gameObject.GetComponent<BoxCollider2D>().sharedMaterial.friction;
@@ -55,6 +64,10 @@ public class Playercontrollerscript : MonoBehaviour
         {
             grounded = true;
             jumpcount = jumpcountbase;
+            if (hit1.collider.gameObject.GetComponent<Disappearing_Platform>() != null && hit1.collider.gameObject.GetComponent<Disappearing_Platform>().disappearing == false)
+            {
+                hit1.collider.gameObject.GetComponent<Disappearing_Platform>().Disappear();
+            }
             if (hit1.collider.gameObject.GetComponent<BoxCollider2D>() != null && hit1.collider.gameObject.GetComponent<BoxCollider2D>().sharedMaterial != null)
             {
                 friction = hit1.collider.gameObject.GetComponent<BoxCollider2D>().sharedMaterial.friction;
@@ -64,6 +77,10 @@ public class Playercontrollerscript : MonoBehaviour
         {
             grounded = true;
             jumpcount = jumpcountbase;
+            if (hit2.collider.gameObject.GetComponent<Disappearing_Platform>() != null && hit2.collider.gameObject.GetComponent<Disappearing_Platform>().disappearing == false)
+            {
+                hit2.collider.gameObject.GetComponent<Disappearing_Platform>().Disappear();
+            }
             if (hit2.collider.gameObject.GetComponent<BoxCollider2D>() != null && hit2.collider.gameObject.GetComponent<BoxCollider2D>().sharedMaterial != null)
             {
                 friction = hit2.collider.gameObject.GetComponent<BoxCollider2D>().sharedMaterial.friction;
@@ -109,6 +126,17 @@ public class Playercontrollerscript : MonoBehaviour
                 outsideforcehoriz = 0;
             }
         }
+        if (restartInput.action.WasPressedThisFrame())
+        {
+            if (fade == null)
+            {
+                fade = GameObject.Instantiate(fadePrefab, GameObject.Find("Canvas").transform);
+            }
+            Color color = Color.black;
+            color.a = 0;
+            fade.GetComponent<Image>().color = color;
+            StartCoroutine(Restarting());
+        }
     }
     private void FixedUpdate()
     {
@@ -143,7 +171,7 @@ public class Playercontrollerscript : MonoBehaviour
                 rb.velocity = new Vector2(rb.velocity.x, jumptemp);
                 if (jumptemp > 0)
                 {
-                    jumptemp -= (jumpforce / 25);
+                    jumptemp -= (jumpforce / 50);
                 }
                 else
                 {
@@ -163,6 +191,36 @@ public class Playercontrollerscript : MonoBehaviour
         if(jumpcount == jumpcountbase)
         {
             jumpcount -= 1;
+        }
+    }
+    public IEnumerator Restarting()
+    {
+        while (fade!=null)
+        {
+            if (restartInput.action.IsPressed())
+            {
+                Color currentcol = fade.GetComponent<Image>().color;
+                currentcol.a += 1f * Time.deltaTime;
+                fade.GetComponent<Image>().color = currentcol;
+                if(fade.GetComponent<Image>().color.a >= 1)
+                {
+                    yield return new WaitForEndOfFrame();
+                    SceneManager.LoadScene(GameObject.FindWithTag("GameState").GetComponent<GameStateScript>().currentScene);
+                    break;
+                }
+                yield return new WaitForEndOfFrame();
+            }
+            else
+            {
+                Color currentcol = fade.GetComponent<Image>().color;
+                currentcol.a -= 1f * Time.deltaTime;
+                fade.GetComponent<Image>().color = currentcol;
+                yield return new WaitForEndOfFrame();
+            }
+            if(fade != null && fade.GetComponent<Image>().color.a <= 0)
+            {
+                Destroy(fade);
+            }
         }
     }
 }

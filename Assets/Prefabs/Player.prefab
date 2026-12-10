@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4833237602711255715}
   - component: {fileID: 7329344178509734406}
   - component: {fileID: 9201216451655441387}
+  - component: {fileID: 8089427986614749361}
   - component: {fileID: 860279931237671200}
   - component: {fileID: 7627398538096218140}
   m_Layer: 7
@@ -103,9 +104,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveinputaccess: {fileID: -1680190386980627800, guid: 2c6f5d490ffbed542a5207e2aab503ba, type: 3}
   jumpinput: {fileID: -2099379676528639254, guid: 2c6f5d490ffbed542a5207e2aab503ba, type: 3}
+  restartInput: {fileID: 2579168335071856800, guid: 2c6f5d490ffbed542a5207e2aab503ba, type: 3}
   moveinput: 0
   rb: {fileID: 860279931237671200}
-  movespeed: 400
+  movespeed: 800
   jumpforce: 16
   jumpcountbase: 1
   jumpcount: 0
@@ -119,9 +121,24 @@ MonoBehaviour:
   outsideforcehoriz: 0
   friction: 0
   haskey: 0
+  fadePrefab: {fileID: 7229703728214718391, guid: f077010c62e21344388ac78aecad2eff, type: 3}
   groundlayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &8089427986614749361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716252088911608099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3085d4039efa65478560ef14e317b6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHp: 100
+  hp: 0
 --- !u!50 &860279931237671200
 Rigidbody2D:
   serializedVersion: 4
@@ -181,7 +198,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.0025466979, y: -0.026742041}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -192,7 +209,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.8879383, y: 0.9465159}
   m_EdgeRadius: 0
 --- !u!1 &2093573137059812134
 GameObject:
@@ -259,7 +276,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.5206388, y: 0.012651622}
+  m_Offset: {x: 0.47352183, y: 0.016471922}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -270,7 +287,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.10809684, y: 0.9603871}
+  m_Size: {x: 0.13611197, y: 0.9680277}
   m_EdgeRadius: 0
 --- !u!114 &3636787108662061383
 MonoBehaviour:
@@ -352,7 +369,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.5047679, y: 0.019272745}
+  m_Offset: {x: -0.45510408, y: 0.020546138}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -363,7 +380,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.22103572, y: 0.9530815}
+  m_Size: {x: 0.18283266, y: 0.9556283}
   m_EdgeRadius: 0
 --- !u!114 &8501358923831208379
 MonoBehaviour:

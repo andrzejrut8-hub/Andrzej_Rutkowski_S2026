@@ -10,6 +10,7 @@ public class Keyscript : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             followerscript.enabled = true;
+            followerscript.Target = collision.gameObject;
             this.enabled = false;
             collision.GetComponent<Playercontrollerscript>().haskey = true;
         }
