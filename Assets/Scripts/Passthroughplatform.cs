@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Passthroughplatform : MonoBehaviour
 {
-    public bool passThrough;
+    public bool passThrough=true;
     public Collider2D col;
     public GameObject Player;
     void Start()

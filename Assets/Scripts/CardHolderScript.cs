@@ -19,12 +19,12 @@ public class CardHolderScript : MonoBehaviour
         {
             Transform Child = transform.GetChild(i);
             Child.GetComponent<CardScript>().Flip();
-            for (int j = 0; Mathf.Abs(Child.position.x - ((-1 * gap) + (gap * i))) > 0.07f; j++)
+            for (int j = 0; Mathf.Abs(Child.position.x - (((-1 * gap) + (gap * i))+transform.position.x)) > 0.07f; j++)
             {
-                Child.position = new Vector3(Child.position.x - Mathf.Abs(Child.position.x - ((-1 * gap) + (gap * i))) * 0.14f, transform.position.y, Child.position.z);
+                Child.position = new Vector3(Child.position.x - Mathf.Abs(Child.position.x - (((-1 * gap) + (gap * i))+transform.position.x)) * 0.14f, transform.position.y, Child.position.z);
                 yield return new WaitForSeconds(0.01f);
             }
-            Child.position = new Vector3(((-1 * gap) + (gap * i)), transform.position.y, Child.position.z);
+            Child.position = new Vector3(((-1 * gap) + (gap * i)) + transform.position.x, transform.position.y, Child.position.z);
         }
         for (int i = 0; i < 3; i++)
         {
