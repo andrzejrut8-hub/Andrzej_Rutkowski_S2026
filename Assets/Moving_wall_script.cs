@@ -13,7 +13,7 @@ public class Moving_wall_script : MonoBehaviour
     }
     void Update()
     {
-        if(Player.transform.position.y + Startheight > transform.localScale.y-4)
+        if(Player != null && Player.transform.position.y + Startheight > transform.localScale.y-4)
         {
             transform.localScale = new Vector3(transform.localScale.x, Player.transform.position.y+4 + Startheight, transform.localScale.z);
         }
